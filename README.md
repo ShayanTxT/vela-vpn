@@ -5,6 +5,7 @@
 <br/>
 
 [![CI](https://github.com/ShayanTxT/vela-vpn/actions/workflows/ci.yml/badge.svg)](https://github.com/ShayanTxT/vela-vpn/actions/workflows/ci.yml)
+[![Release](https://github.com/ShayanTxT/vela-vpn/actions/workflows/release.yml/badge.svg)](https://github.com/ShayanTxT/vela-vpn/actions/workflows/release.yml)
 [![Releases](https://img.shields.io/github/v/release/ShayanTxT/vela-vpn?include_prereleases&style=for-the-badge&color=00E5B8)](https://github.com/ShayanTxT/vela-vpn/releases)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Go](https://img.shields.io/badge/Go-vela--core-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev)
@@ -160,12 +161,13 @@ flutter test --no-pub
 
 ## Releases & Downloads
 
-Download ready-to-use binaries from **[GitHub Releases](https://github.com/ShayanTxT/vela-vpn/releases)**:
+Download ready-to-use binaries built automatically by GitHub Actions from **[GitHub Releases](https://github.com/ShayanTxT/vela-vpn/releases)**:
 * **Windows Installer:** `VelaVPN-Setup-x64.exe`
 * **Windows Portable:** `VelaVPN-Portable-x64.zip`
-* **Android APK:** `app-release.apk`
+* **Android APK (Recommended for most phones):** `VelaVPN-Android-arm64-v8a.apk`
+* **Android APK (32-bit / Universal):** `VelaVPN-Android-armeabi-v7a.apk` / `app-release.apk`
 
-*(Compiled binaries exceed GitHub's 100 MB repository file limit and are therefore distributed via GitHub Releases rather than tracked in Git.)*
+> Pushing any tag matching `v*` (e.g., `v1.0.0`) automatically compiles Windows & Android release artifacts on GitHub runners and publishes them to Releases.
 
 ---
 

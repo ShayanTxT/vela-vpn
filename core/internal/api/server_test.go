@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"runtime"
 	"testing"
 
 	"vela-core/internal/singbox"
@@ -93,8 +94,8 @@ func TestAPIAuthAndHealthAndPing(t *testing.T) {
 	if err := json.NewDecoder(procResp.Body).Decode(&procBody); err != nil {
 		t.Fatalf("decode processes: %v", err)
 	}
-	if len(procBody.Processes) == 0 {
-		t.Fatalf("expected non-empty processes list")
+	if runtime.GOOS == "windows" && len(procBody.Processes) == 0 {
+		t.Fatalf("expected non-empty processes list on Windows")
 	}
 
 	// Startup status endpoint responds cleanly

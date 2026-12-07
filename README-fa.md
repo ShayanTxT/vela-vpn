@@ -5,6 +5,7 @@
 <br/>
 
 [![CI](https://github.com/ShayanTxT/vela-vpn/actions/workflows/ci.yml/badge.svg)](https://github.com/ShayanTxT/vela-vpn/actions/workflows/ci.yml)
+[![Release](https://github.com/ShayanTxT/vela-vpn/actions/workflows/release.yml/badge.svg)](https://github.com/ShayanTxT/vela-vpn/actions/workflows/release.yml)
 [![Releases](https://img.shields.io/github/v/release/ShayanTxT/vela-vpn?include_prereleases&style=for-the-badge&color=00E5B8)](https://github.com/ShayanTxT/vela-vpn/releases)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Go](https://img.shields.io/badge/Go-vela--core-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev)
@@ -135,14 +136,15 @@ flutter test --no-pub
 
 ---
 
-## دانلود و انتشار (GitHub Releases)
+## دانلود و انتشار خودکار (GitHub Releases)
 
-فایل‌های آماده اجرا را از بخش **[GitHub Releases](https://github.com/ShayanTxT/vela-vpn/releases)** دانلود کنید:
+فایل‌های آماده اجرا به‌صورت خودکار توسط GitHub Actions بیلد و در بخش **[GitHub Releases](https://github.com/ShayanTxT/vela-vpn/releases)** منتشر می‌شوند:
 * **نصاب ویندوز:** `VelaVPN-Setup-x64.exe`
 * **نسخه پرتابل ویندوز:** `VelaVPN-Portable-x64.zip`
-* **فایل نصبی اندروید:** `app-release.apk`
+* **اندروید (پیشنهادی برای اکثر گوشی‌ها):** `VelaVPN-Android-arm64-v8a.apk`
+* **اندروید (۳۲ بیتی / جامع):** `VelaVPN-Android-armeabi-v7a.apk` / `app-release.apk`
 
-*(به‌دلیل محدودیت `100 MB` گیت‌هاب برای فایل‌های داخل ریپوزیتوری، فایل‌های نصاب نهایی داخل `.gitignore` قرار دارند و از طریق بخش Releases منتشر می‌شوند.)*
+> با پوش کردن هر تگ با فرمت `v*` (مثل `v1.0.0`)، سرورهای گیت‌هاب بدون نیاز به اینترنت پرسرعت روی سیستم شما، هر دو نسخه ویندوز و اندروید را بیلد و منتشر می‌کنند.
 
 ---
 
