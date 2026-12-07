@@ -1,0 +1,49 @@
+name: Vela VPN CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  go-core-tests:
+    name: Go Controller Tests (Windows & Ubuntu)
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: core/go.sum
+      - name: Run Go tests
+        working-directory: core
+        run: go test -v -count=1 ./...
+
+  flutter-tests:
+    name: Flutter Analyze & Unit Tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - name: Fetch sing-box core & rule-sets for schema tests
+        shell: pwsh
+        run: ./scripts/fetch-cores.ps1
+      - name: Install Flutter dependencies
+        working-directory: app
+        run: flutter pub get
+      - name: Analyze Dart code
+        working-directory: app
+        run: flutter analyze --no-pub
+      - name: Run Flutter tests (with real sing-box check)
+        working-directory: app
+        run: flutter test --no-pub
