@@ -50,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -66,30 +66,33 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Setup Android SDK tools
-        uses: android-actions/setup-android@v3
-
-      - name: Ensure Android NDK 27 & Licenses
+      - name: Ensure Android NDK & Licenses
         shell: bash
         run: |
           set +o pipefail
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          SDKMGR="$(command -v sdkmanager || find "$SDK_ROOT/cmdline-tools" -name sdkmanager 2>/dev/null | head -n 1)"
+          SDKMGR="$(command -v sdkmanager || find "$SDK_ROOT" -maxdepth 4 -type f -name sdkmanager 2>/dev/null | head -n 1 || true)"
           if [ -z "$SDKMGR" ]; then
-            echo "sdkmanager not found under $SDK_ROOT"
-            exit 1
+            mkdir -p "$SDK_ROOT/cmdline-tools"
+            curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
+            unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools_extract
+            mv /tmp/cmdtools_extract/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+            SDKMGR="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           fi
-          yes | "$SDKMGR" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
+          yes | "$SDKMGR" --sdk_root="$SDK_ROOT" --licenses > /dev/null 2>&1 || true
           NDK_DIR="$(ls -d "$SDK_ROOT"/ndk/27.* 2>/dev/null | sort -V | tail -n 1 || true)"
           if [ -z "$NDK_DIR" ]; then
-            yes | "$SDKMGR" --sdk_root="$SDK_ROOT" "ndk;27.2.12479018" "platforms;android-36" "build-tools;36.0.0"
+            NDK_DIR="$(ls -d "$SDK_ROOT"/ndk/* 2>/dev/null | sort -V | tail -n 1 || true)"
+          fi
+          if [ -z "$NDK_DIR" ]; then
+            yes | "$SDKMGR" --sdk_root="$SDK_ROOT" "ndk;27.2.12479018" "platforms;android-36" "build-tools;36.0.0" > /dev/null
             NDK_DIR="$SDK_ROOT/ndk/27.2.12479018"
           fi
-          echo "Using NDK: $NDK_DIR"
-          echo "ANDROID_HOME=$SDK_ROOT" >> $GITHUB_ENV
-          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> $GITHUB_ENV
-          echo "ANDROID_NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
-          echo "NDK=$NDK_DIR" >> $GITHUB_ENV
+          echo "Using Android NDK: $NDK_DIR"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
+          echo "NDK=$NDK_DIR" >> "$GITHUB_ENV"
 
       - name: Build libbox.aar (sing-box v1.14.8)
         shell: bash
